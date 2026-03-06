@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Yusmardianto</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#eee}
+
+.container{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+width:260px;
+background:#f5b335;
+color:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:30px 0;
+position:fixed;
+height:100%;
+}
+
+.sidebar img{
+width:90px;
+height:90px;
+border-radius:50%;
+border:4px solid #fff;
+margin-bottom:20px;
+}
+
+.menu-toggle{
+display:none;
+font-size:28px;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+.menu{
+list-style:none;
+width:100%;
+padding:0 40px;
+}
+
+.menu li{
+margin:18px 0;
+font-weight:600;
+cursor:pointer;
+}
+
+.menu li:hover{color:#fff}
+
+/* MAIN */
+.main{margin-left:260px;width:100%}
+
+.section{
+min-height:100vh;
+background:#fff;
+margin:40px;
+padding:60px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* HERO */
+.hero{display:flex;align-items:center;justify-content:space-between}
+
+.hero-text h1{font-size:48px;font-weight:800}
+.hero-text span{color:#f5b335}
+.hero-text p{margin:15px 0;color:#666}
+
+.btn{
+background:#000;
+color:#fff;
+padding:12px 25px;
+border-radius:30px;
+display:inline-block;
+text-decoration:none;
+margin-top:10px;
+}
+
+.hero-img img{
+width:320px;
+height:320px;
+border-radius:50%;
+object-fit:cover;
+border:10px solid #f5b335;
+}
+
+.title{font-size:36px;font-weight:800;margin-bottom:30px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.card{
+background:#fafafa;
+border-radius:10px;
+padding:25px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* SKILLS */
+.skill{margin-top:15px;text-align:left}
+.bar{background:#ddd;height:8px;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:#f5b335}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+
+.stat{
+background:#000;
+color:#fff;
+border-radius:50%;
+height:120px;
+width:120px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin:auto;
+}
+
+/* TIMELINE */
+.timeline{
+position:relative;
+padding-left:30px;
+border-left:3px solid #f5b335;
+}
+
+.timeline-item{
+margin-bottom:30px;
+}
+
+.timeline-item h4{
+font-weight:700;
+}
+
+.timeline-item span{
+font-size:14px;
+color:#777;
+}
+
+/* PORTFOLIO */
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.portfolio-item{
+position:relative;
+overflow:hidden;
+border-radius:10px;
+}
+
+.portfolio-item img{
+width:100%;
+transition:.4s;
+display:block;
+}
+
+.portfolio-item:hover img{
+transform:scale(1.1);
+}
+
+.portfolio-overlay{
+position:absolute;
+background:rgba(0,0,0,0.6);
+color:#fff;
+top:0;
+left:0;
+right:0;
+bottom:0;
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+transition:.3s;
+font-weight:600;
+}
+
+.portfolio-item:hover .portfolio-overlay{
+opacity:1;
+}
+
+/* TESTIMONIAL */
+.testimonial{background:#fafafa;padding:20px;border-radius:10px}
+
+/* CONTACT */
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.contact-box{
+background:#fafafa;
+padding:25px;
+border-radius:10px;
+text-align:center;
+}
+
+/* DARK MODE */
+body.dark{background:#111;color:#eee}
+body.dark .section{background:#1e1e1e}
+body.dark .card{background:#2a2a2a}
+body.dark .testimonial{background:#2a2a2a}
+
+.dark-toggle{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#000;
+color:#fff;
+padding:10px 15px;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* TABLET */
+@media(max-width:900px){
+
+.sidebar{
+position:relative;
+width:100%;
+flex-direction:row;
+justify-content:space-between;
+padding:15px 20px;
+height:auto;
+}
+
+.menu{
+display:flex;
+gap:20px;
+padding:0;
+width:auto;
+}
+
+.menu li{margin:0;font-size:14px}
+
+.main{margin-left:0}
+
+.hero{flex-direction:column;text-align:center;gap:30px}
+
+.hero-img img{width:250px;height:250px}
+
+.section{margin:20px;padding:40px}
+
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.container{flex-direction:column}
+
+.sidebar{flex-direction:column;gap:15px}
+
+.menu-toggle{display:block}
+
+.menu{
+display:none;
+flex-direction:column;
+align-items:center;
+width:100%;
+}
+
+.menu.active{display:flex}
+
+.section{margin:10px;padding:30px 20px}
+
+.hero-text h1{font-size:28px}
+
+.hero-img img{width:200px;height:200px}
+
+.stats{grid-template-columns:1fr}
+
+.portfolio-grid{grid-template-columns:1fr}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<img src="assets/img/foto.png">
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<ul class="menu">
+<li onclick="scrollToSection('home')">HOME</li>
+<li onclick="scrollToSection('about')">ABOUT</li>
+<li onclick="scrollToSection('education')">EDUCATION</li>
+<li onclick="scrollToSection('experience')">WORK</li>
+<li onclick="scrollToSection('resume')">SKILLS</li>
+<li onclick="scrollToSection('portfolio')">PORTFOLIO</li>
+<li onclick="scrollToSection('contact')">CONTACT</li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<section id="home" class="section hero">
+
+<div class="hero-text">
+<h4>HI THERE!</h4>
+<h1>I'M <span>Yusmardianto</span></h1>
+<p>Frontend Developer & UI/UX Designer</p>
+<a class="btn" onclick="scrollToSection('about')">More About Me</a>
+</div>
+
+<div class="hero-img">
+<img src="assets/img/foto.png">
+</div>
+
+</section>
+
+<section id="about" class="section">
+
+<div class="title">ABOUT ME</div>
+
+<p>
+Hello, I am a Frontend Developer and UI/UX Designer with a passion for creating modern, responsive, and user-friendly websites. I have experience developing web applications using various technologies such as HTML, CSS, JavaScript, React.js, Next.js, and Node.js, as well as building backend systems using PHP and Laravel.<br><br>
+
+In addition, I am experienced in working with databases such as MySQL, PostgreSQL, and Oracle, and using GraphQL for data management and integration. I enjoy combining UI/UX design skills with frontend development to create digital experiences that are engaging, intuitive, and high-performing.<br><br>
+
+I am always eager to stay up-to-date with the latest technologies and continuously improve my skills to build web applications that are efficient, scalable, and high quality.
+</p>
+
+</section>
+
+<section id="education" class="section">
+
+<div class="title">EDUCATION</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h4>Bachelor of Informatic Engineering</h4>
+<span>2016 - 2020</span>
+<p>Intitute Technology PLN Jakarta - GPA 3.57</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="experience" class="section">
+
+<div class="title">WORK EXPERIENCE</div>
+
+<div class="timeline">
+<div class="timeline-item">
+	<h4>IT Staff - PT. Pinisi Elektra</h4>
+<span>June 2023 - Present</span><br>
+<b>Project Summary</b><br><br>
+
+<p>
+• Development Website Tax recording Interface<br>
+• Installed tax recording devices in restaurants and entertainment venues to support local tax monitoring systems.<br>
+
+• Retrieved and managed tax transaction data using MySQL, SQL Server, and PostgreSQL queries.<br>
+
+• Performed tax data reconciliation with Dispenda and regional development banks to ensure data accuracy and compliance.<br>
+
+• Conducted routine device maintenance to ensure stable performance and reliable data recording.
+</p>
+</div>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+	<h4>IT Staff - Office of Communications and Informatics, OKI District</h4>
+<span>January 2022 - May 2023</span><br>
+<b>Project Summary</b><br><br>
+
+<p>
+• Managed, maintained, and monitored computer networks, servers, and IT infrastructure to ensure system reliability.<br>
+
+• Resolved network and technical issues related to IT infrastructure and hardware.<br>
+
+• Developed and maintained information systems used by local government services.<br>
+
+• Managed and maintained databases supporting government applications and services.
+</p>
+</div>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+	<h4>Frontend Web Developer Internship - PT. Logique Digital Indonesia</h4>
+<span>January 2022 - June 2022</span><br>
+<b>Project Summary</b><br><br>
+
+<p>
+• Contributed to designing web interfaces and implementing design solutions into functional websites to ensure optimal performance and stability.<br>
+
+• Collaborated with clients through the Project Manager to implement design requirements effectively.<br>
+
+• Worked closely with the SEO team to improve user experience and optimize website accessibility.<br>
+
+• Participated in improving website performance to ensure a smoother and more comfortable user experience.<br>
+
+• Conducted website performance testing using Google PageSpeed Insights to optimize loading speed and performance.
+</p>
+</div>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+	<h4>Application Development Staff - PT. Thamrin Brother's</h4>
+<span>December 2020 - December 2021</span><br>
+<b>Project Summary</b><br><br>
+
+<p>
+• Contributed to the development of an E-Commerce web application using the Next.js JavaScript framework.<br>
+
+• Designed and planned the database architecture for the e-commerce system using GraphQL with Strapi.<br>
+
+• Utilized Gitea as a source code repository and collaboration platform for development.<br>
+
+• Designed UI/UX for the Customer Loyalty system using Figma to improve user experience.
+</p>
+</div>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+<h4>IT Staff Perum Perhutani Internship & Freelance</h4>
+<span>February 2020 - November 2022</span><br>
+<b>Project Summary</b><br><br>
+<p>
+• Contributed to the development of SiDapen (Perum Perhutani Pension Fund Information System) by redesigning business processes, designing the database structure, developing the UI using HTML, CSS, JavaScript, and Bootstrap, implementing application logic with Laravel 7, migrating legacy data, and conducting system testing.<br><br>
+
+• Participated in the development of the SAP ERP Adempiere Inventory & Sales System, including designing inventory and warehouse business processes, performing data migration, creating user guide documentation, and conducting system testing.<br><br>
+
+• Assisted in developing the E-Boni Android Application (Electronic Torch Book System) by defining business process flows, designing UI/UX prototypes using Figma, supporting database design, and developing the interface and application logic using Android Studio.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="resume" class="section">
+
+<div class="title">SKILLS</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="skill">
+<p>HTML</p>
+<div class="bar"><span style="width:95%"></span></div>
+</div>
+
+<div class="skill">
+<p>CSS</p>
+<div class="bar"><span style="width:90%"></span></div>
+</div>
+
+<div class="skill">
+<p>JavaScript</p>
+<div class="bar"><span style="width:85%"></span></div>
+</div>
+
+<div class="skill">
+<p>React / Next.js</p>
+<div class="bar"><span style="width:80%"></span></div>
+</div>
+
+<div class="skill">
+<p>Node.js</p>
+<div class="bar"><span style="width:75%"></span></div>
+</div>
+
+<div class="skill">
+<p>PHP / Laravel</p>
+<div class="bar"><span style="width:80%"></span></div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio" class="section">
+
+<div class="title">PORTFOLIO</div>
+
+<div class="portfolio-grid">
+
+<div class="portfolio-item">
+<img src="assets/img/cbt.png" alt="PT.Pinisi Elektra Project">
+<a href="https://cbt.dispenda.online" class="portfolio-overlay" target="_blank">CBT Online</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/dashboard.png" alt="PT.Pinisi Elektra Project">
+<a href="https://prabumulih.dispenda.online/" class="portfolio-overlay" target="_blank">Dashboard Tax Online</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/vms.png" alt="PT.Pinisi Elektra Project">
+<a href="https://vms.dispenda.online/" class="portfolio-overlay" target="_blank">VMS Tax Online</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/timwok.png" alt="PT.Pinisi Elektra Project">
+<a href="https://timwok.dispenda.online/" class="portfolio-overlay" target="_blank">Timwok Tax Online</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/siDapen.png" alt="SiDapen Project">
+<a href="https://www.dapenperhutani.com/" class="portfolio-overlay" target="_blank">siDapen</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/Thamrin.png" alt="Thamrin Group Project">
+<a href="https://www.dapenperhutani.com/" class="portfolio-overlay" target="_blank">Thamrin Group</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/Bamboo.png" alt="PT.Logique Digial Indonesia Project">
+<a href="https://www.bambootajur.com/" class="portfolio-overlay" target="_blank">Bamboo Tajur</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/dokodemo.png" alt="PT.Logique Digial Indonesia Project">
+<a href="https://dokodemo-kerja.com/ind/" class="portfolio-overlay" target="_blank">Dokodemo</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/jba.png" alt="PT.Logique Digial Indonesia Project">
+<a href="https://www.jba.co.id/" class="portfolio-overlay" target="_blank">JBA Web</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/kazzoku.png" alt="PT.Logique Digial Indonesia Project">
+<a href="https://kazokku.com/tentang-kami.php" class="portfolio-overlay" target="_blank">Kazzoku</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/logique.png" alt="PT.Logique Digial Indonesia Project">
+<a href="https://www.logique.co.id/" class="portfolio-overlay" target="_blank">Logique Digital Indonesia</a>
+</div>
+
+<div class="portfolio-item">
+<img src="assets/img/shi.png" alt="PT.Logique Digial Indonesia Project">
+<a href="https://shi-indonesia.co.id/" class="portfolio-overlay" target="_blank">Sumitomo Heavy Industri</a>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="section">
+
+<div class="title">CONTACT</div>
+
+<div class="contact-grid">
+
+<div class="contact-box">
+Email<br>
+yusmardianto1@gmail.com
+</div>
+
+<div class="contact-box">
+Phone<br>
+087797315685
+</div>
+
+<div class="contact-box">
+Website<br>
+www.website.com
+</div>
+
+</div>
+
+</section>
+
+</div>
+</div>
+
+<div class="dark-toggle" onclick="toggleDarkMode()">🌙 Dark</div>
+
+<script>
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'})
+}
+
+function toggleMenu(){
+document.querySelector('.menu').classList.toggle('active')
+}
+
+function toggleDarkMode(){
+document.body.classList.toggle('dark')
+}
+
+</script>
+
+</body>
+</html>
